@@ -75,7 +75,7 @@ jobs:
       - name: Build and test
         env:
           LINDECK_KEY_PASSWORD: ${{ secrets.LINDECK_KEY_PASSWORD }}
-        run: ./gradlew :app:testFullDebugUnitTest :app:assembleFullRelease :app:assembleGoRelease $GRADLE_RELEASE_FLAG --console=plain
+        run: ./gradlew :app:testFullDebugUnitTest :app:assembleFullDebug --console=plain
 
       - name: Check the signing key
         if: github.event_name == 'push'
@@ -99,9 +99,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: apk
-          path: |
-            app/build/outputs/apk/full/release/app-full-release.apk
-            app/build/outputs/apk/go/release/app-go-release.apk
+          path: app/build/outputs/apk/full/debug/app-full-debug.apk
           if-no-files-found: error
 
   # Each app has two releases, updated in place (UpdateChecker): its stable release (lindeck-stable,
